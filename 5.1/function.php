@@ -1,5 +1,5 @@
 /**
- * Plugin Name: Dynamic SEO Images Advanced Pro v2
+ * Plugin Name: Dynamic SEO Images Advanced Pro 5.1
  * Description: Smart dynamic images with advanced auto-sizing, intelligent spacing, professional typography + category targeting (invert mode)
  * Version: 5.1
  */
