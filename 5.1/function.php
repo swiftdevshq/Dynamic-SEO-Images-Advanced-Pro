@@ -1,7 +1,8 @@
+<?php
 /**
- * Plugin Name: Dynamic SEO Images Advanced Pro 5.1
- * Description: Smart dynamic images with advanced auto-sizing, intelligent spacing, professional typography + category targeting (invert mode)
- * Version: 5.1
+ * Plugin Name: Dynamic SEO Images Advanced Pro 5.2
+ * Description: Smart dynamic images with advanced auto-sizing, intelligent spacing, professional typography + category targeting (invert mode) - SOLID COLORS
+ * Version: 5.2
  */
 
 // ============================================
@@ -110,7 +111,7 @@ function dsi_settings_page() {
         }
     }
 
-    // Gradient presets
+    // Color presets (Solid Palettes)
     $presets = array(
         'blue'   => array('name' => '🔵 Blue Premium',   'colors' => array('#667eea', '#764ba2', '#f093fb')),
         'green'  => array('name' => '💚 Green Nature',    'colors' => array('#11998e', '#38ef7d', '#84fab0')),
@@ -124,10 +125,10 @@ function dsi_settings_page() {
 
     ?>
     <div class="wrap" style="max-width: 1100px;">
-        <h1>🎨 Dynamic SEO Images Pro v2</h1>
+        <h1>🎨 Dynamic SEO Images Pro v5.2 (Solid Colors)</h1>
 
         <!-- Status Card -->
-        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 8px; margin: 20px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        <div style="background: #667eea; color: white; padding: 20px; border-radius: 8px; margin: 20px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
             <h2 style="color: white; margin-top: 0; margin-bottom: 15px;">📊 System Status</h2>
             <table style="width: 100%; color: white; border-collapse: collapse;">
                 <tr>
@@ -151,12 +152,11 @@ function dsi_settings_page() {
 
         <!-- Help Section -->
         <div style="background: #f0f6ff; border-left: 4px solid #0073aa; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
-            <h3 style="margin-top: 0;">📌 Smart Features v2</h3>
-            <p>✨ <strong>Advanced auto-sizing:</strong> Intelligent font scaling with minimum size protection</p>
+            <h3 style="margin-top: 0;">📌 Smart Features v5.2</h3>
+            <p>✨ <strong>Solid Color Backgrounds:</strong> Clean, modern look using solid color palettes.</p>
             <p>📏 <strong>Smart spacing:</strong> Control horizontal/vertical padding and line spacing</p>
             <p>🎯 <strong>Maximum lines:</strong> Control text overflow with configurable line limits</p>
-            <p>🖼️ <strong>Professional typography:</strong> Perfect text centering with balanced whitespace</p>
-            <p style="color: #666; font-size: 12px; margin: 0;">💡 Tip: Increase padding for more breathing room around text!</p>
+            <p style="color: #666; font-size: 12px; margin: 0;">💡 Tip: The plugin rotates through 3 colors in the palette based on Post ID for variety.</p>
         </div>
 
         <form method="post" action="">
@@ -261,7 +261,7 @@ function dsi_settings_page() {
                                                <?php checked(in_array((int)$c->term_id, $selected_categories, true)); ?>
                                                style="width:18px;height:18px;cursor:pointer;">
                                         <span><?php echo esc_html($c->name); ?></span>
-                                        <span style="color:#999; font-size:12px;">(ID: <?php echo (int)$c->term_id; ?>)</span>
+                                        <span style="color:#999; font-size:12px;">(ID: <?php echo (int) $c->term_id; ?>)</span>
                                     </label>
                                 <?php endforeach; ?>
                             <?php else: ?>
@@ -376,9 +376,9 @@ function dsi_settings_page() {
                     <td>
                         <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
                             <input type="radio" name="bg_mode" value="gradient" <?php checked($bg_mode, 'gradient'); ?> style="width: 18px; height: 18px; cursor: pointer;">
-                            <span>Use Gradient Background</span>
+                            <span>Use Solid Color Background</span>
                         </label>
-                        <p class="description" style="margin-top: 8px;">Beautiful gradient backgrounds that work perfectly for all niches</p>
+                        <p class="description" style="margin-top: 8px;">Clean solid colors selected from the palettes below.</p>
                     </td>
                 </tr>
             </table>
@@ -409,15 +409,15 @@ function dsi_settings_page() {
                         <th colspan="2"><h2>🎯 Custom Color Scheme</h2></th>
                     </tr>
                     <tr>
-                        <th>Color 1 (Start)</th>
+                        <th>Color 1</th>
                         <td><input type="color" name="custom_bg_1" value="<?php echo esc_attr($custom_bg_1); ?>" style="width: 100px; height: 40px; cursor: pointer;"></td>
                     </tr>
                     <tr>
-                        <th>Color 2 (Middle)</th>
+                        <th>Color 2</th>
                         <td><input type="color" name="custom_bg_2" value="<?php echo esc_attr($custom_bg_2); ?>" style="width: 100px; height: 40px; cursor: pointer;"></td>
                     </tr>
                     <tr>
-                        <th>Color 3 (End)</th>
+                        <th>Color 3</th>
                         <td><input type="color" name="custom_bg_3" value="<?php echo esc_attr($custom_bg_3); ?>" style="width: 100px; height: 40px; cursor: pointer;"></td>
                     </tr>
                 </table>
@@ -427,16 +427,22 @@ function dsi_settings_page() {
             <div id="preset_colors_section" style="display: <?php echo ($use_custom_colors !== '1') ? 'block' : 'none'; ?>; margin-top: 10px;">
                 <table class="form-table">
                     <tr>
-                        <th colspan="2"><h2>🌈 Gradient Presets</h2></th>
+                        <th colspan="2"><h2>🌈 Color Palettes</h2></th>
                     </tr>
                     <tr>
-                        <th>Select Gradient</th>
+                        <th>Select Palette</th>
                         <td>
                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
                                 <?php foreach ($presets as $key => $preset): ?>
                                     <label style="padding: 12px; border: 2px solid <?php echo ($gradient_mode === $key) ? '#0073aa' : '#ddd'; ?>; border-radius: 6px; cursor: pointer; background: <?php echo ($gradient_mode === $key) ? '#f0f6ff' : 'white'; ?>; transition: all 0.2s;">
                                         <input type="radio" name="preset_mode" value="<?php echo esc_attr($key); ?>" <?php checked($gradient_mode, $key); ?> style="margin-right: 8px;">
-                                        <span style="display: inline-block; width: 20px; height: 20px; border-radius: 3px; background: linear-gradient(135deg, <?php echo esc_attr(implode(', ', $preset['colors'])); ?>); vertical-align: middle; margin-right: 8px;"></span>
+                                        
+                                        <span style="display: inline-flex; width: 45px; height: 20px; border-radius: 3px; overflow: hidden; vertical-align: middle; margin-right: 8px; border: 1px solid #ccc;">
+                                            <span style="flex:1; background: <?php echo esc_attr($preset['colors'][0]); ?>"></span>
+                                            <span style="flex:1; background: <?php echo esc_attr($preset['colors'][1]); ?>"></span>
+                                            <span style="flex:1; background: <?php echo esc_attr($preset['colors'][2]); ?>"></span>
+                                        </span>
+                                        
                                         <?php echo esc_html($preset['name']); ?>
                                     </label>
                                 <?php endforeach; ?>
@@ -791,7 +797,7 @@ function dsi_wrap_text_smart($text, $font_path, $font_size, $max_width) {
 }
 
 // ============================================
-// IMAGE CREATION WITH ADVANCED SPACING
+// IMAGE CREATION WITH SOLID COLOR BACKGROUND
 // ============================================
 
 function dsi_create_image($post, $type) {
@@ -805,11 +811,8 @@ function dsi_create_image($post, $type) {
 
     $img = imagecreatetruecolor($w, $h);
 
-    if ($bg_mode === 'image') {
-        dsi_create_image_background($img, $w, $h);
-    } else {
-        dsi_create_gradient_background($img, $w, $h, $post);
-    }
+    // Create solid color background
+    dsi_create_solid_background($img, $w, $h, $post);
 
     $font = dsi_get_font(get_option('dsi_font', 'Poppins:700'));
 
@@ -861,7 +864,7 @@ function dsi_create_image($post, $type) {
     imagedestroy($img);
 }
 
-function dsi_create_gradient_background($img, $w, $h, $post) {
+function dsi_create_solid_background($img, $w, $h, $post) {
     $presets = array(
         'blue'   => array('#667eea', '#764ba2', '#f093fb'),
         'green'  => array('#11998e', '#38ef7d', '#84fab0'),
@@ -884,20 +887,11 @@ function dsi_create_gradient_background($img, $w, $h, $post) {
         $colors = isset($presets[$gradient_mode]) ? $presets[$gradient_mode] : $presets['blue'];
     }
 
+    // Select one color based on Post ID to provide variety without gradients
     $idx = $post->ID % 3;
     list($r, $g, $b) = sscanf($colors[$idx], '#%02x%02x%02x');
+    
     $bg = imagecolorallocate($img, $r, $g, $b);
-    imagefill($img, 0, 0, $bg);
-
-    for ($i = 0; $i < $h; $i++) {
-        $alpha = intval(90 * ($i / $h));
-        $grad = imagecolorallocatealpha($img, 0, 0, 0, $alpha);
-        imageline($img, 0, $i, $w, $i, $grad);
-    }
-}
-
-function dsi_create_image_background($img, $w, $h) {
-    $bg = imagecolorallocate($img, 102, 126, 234);
     imagefill($img, 0, 0, $bg);
 }
 
